@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trade Pihu provides educational information about stock market fundamentals, financial literacy, market awareness and risk management." />
+  <title>Trade Pihu</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1558573919433224');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1558573919433224&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f0f4f8;
+      background-image:
+        radial-gradient(ellipse at top right, rgba(42, 171, 238, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at bottom left, rgba(42, 171, 238, 0.07) 0%, transparent 60%);
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(42, 171, 238, 0.12), 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 40px 36px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 24px;
+    }
+
+    .logo-ping {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(42, 171, 238, 0.25);
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.75; }
+      75% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .logo-circle {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(42, 171, 238, 0.25);
+      box-shadow: 0 4px 16px rgba(42, 171, 238, 0.2);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1a202c;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .subheading {
+      font-size: 15px;
+      font-weight: 500;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 90%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: #2aabee;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 18px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      animation: pulse-glow 2s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+      transform: translateX(-100%);
+      transition: transform 0.8s ease;
+    }
+
+    .btn:hover::after {
+      transform: translateX(100%);
+    }
+
+    .btn:hover {
+      background: #1a9fde;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(42, 171, 238, 0.45);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes pulse-glow {
+      0% { box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4); }
+      50% { box-shadow: 0 6px 28px rgba(42, 171, 238, 0.65), 0 0 0 6px rgba(42, 171, 238, 0.08); }
+      100% { box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4); }
+    }
+
+    .countdown {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+      background: rgba(100, 116, 139, 0.08);
+      border: 1px solid rgba(100, 116, 139, 0.15);
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2aabee;
+      animation: blink 1s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .info-section {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 18px;
+      padding: 22px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      text-align: left;
+    }
+
+    .info-section h2 {
+      color: #1a202c;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .info-section p {
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .info-section ul {
+      padding-left: 18px;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(100, 116, 139, 0.6);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 24px;
+        border-radius: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .info-section {
+        padding: 20px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="logo-wrapper">
+      <div class="logo-ping"></div>
+      <div class="logo-circle">
+        <img src="logo.jpeg" alt="Trade Pihu Logo" />
+      </div>
+    </div>
+
+    <h1>Trade Pihu</h1>
+
+    <p class="subheading">
+      Stock Market Learning Channel for Beginners and Traders 📈
+    </p>
+
+    <p class="description">
+      Explore educational resources, financial market concepts, investment fundamentals and risk management knowledge. Learn and improve your understanding of financial markets step by step.
+    </p>
+
+    <div class="button">
+      <a href="https://t.me/+G1_2C5oM8IphOTM9" class="btn btn--stripe">
+        JOIN THE CHANNEL NOW
+      </a>
+    </div>
+
+    <p class="description" style="margin: 18px 0 0; font-size: 12px; color: #718096;">
+      Disclaimer: All content is provided for educational and informational purposes only. We do not guarantee profits or investment returns. Financial markets involve risks. Always conduct your own research before making financial decisions.
+    </p>
+
+  </div>
+
+  <!-- About Us -->
+  <section class="info-section">
+    <h2>About Trade Pihu</h2>
+    <p>
+      Trade Pihu is an educational platform focused on financial literacy and stock market awareness. Our aim is to share educational information about market fundamentals, financial concepts, trading terminology and responsible financial learning.
+    </p>
+  </section>
+
+  <!-- Educational Purpose -->
+  <section class="info-section">
+    <h2>Our Educational Purpose</h2>
+    <p>
+      We aim to help beginners understand financial markets through simple educational resources. Our learning topics may include:
+    </p>
+    <ul>
+      <li>Stock market basics and terminology</li>
+      <li>Understanding financial market concepts</li>
+      <li>Investment awareness and financial literacy</li>
+      <li>Risk management and responsible learning</li>
+      <li>General market education and analysis</li>
+    </ul>
+  </section>
+
+  <!-- Privacy Policy -->
+  <section class="info-section">
+    <h2>Privacy Policy</h2>
+    <p>
+      We respect the privacy of our website visitors. Our website does not require visitors to submit personal information to read its educational content. We may use basic analytics and advertising technologies, including Meta Pixel, to understand website traffic and improve our website experience.
+      <br><br>
+      These technologies may collect information such as browser type, device information, pages visited and website interactions, subject to applicable settings and consent requirements.
+      <br><br>
+      When you click an external Telegram link, you will be redirected to Telegram. Any information shared on Telegram is governed by Telegram's own privacy policy and terms.
+      <br><br>
+      We do not sell visitors' personal information. If you have questions about this policy, please contact the website administrator through our official communication channel.
+    </p>
+  </section>
+
+  <!-- Terms and Conditions -->
+  <section class="info-section">
+    <h2>Terms & Conditions</h2>
+    <p>
+      By accessing this website, you agree to use its content responsibly and for lawful purposes. All educational materials are provided for general information and learning.      <br><br>
+      Users should independently verify information before making financial decisions. You are responsible for your own decisions and actions.
+      <br><br>
+      Website content, features and these terms may be updated when necessary. Continued use of this website indicates acceptance of the updated terms.
+    </p>
+  </section>
+
+  <!-- Financial Risk Disclaimer -->
+  <section class="info-section">
+    <h2>Financial Risk Disclaimer</h2>
+    <p>
+      All information shared by Trade Pihu is intended for educational and informational purposes only. It should not be considered personalized financial, investment or trading advice.
+      <br><br>
+      Stock markets and other financial instruments involve risk, including the possible loss of capital. Past performance does not guarantee future results.
+      <br><br>
+      We do not promise guaranteed profits, fixed returns or risk-free investments. Please understand the risks and consult a qualified financial professional when needed.
+    </p>
+  </section>
+
+  <!-- Contact Information -->
+  <section class="info-section">
+    <h2>Contact & Information</h2>
+    <p>
+      For questions about our website, educational information, privacy policy or terms of use, please contact the Trade Pihu website administrator through our official communication channel.
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2026 Trade Pihu. All Rights Reserved.
+    <br><br>
+    Educational Information & Financial Awareness
+  </footer>
+
+</body>
+</html>
