@@ -1,12 +1,43 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <meta name="description" content="Trade Pihu provides educational information about stock market fundamentals, financial literacy, market awareness and risk management." />
+
   <title>Trade Pihu</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];
+  t=b.createElement(e);t.async=!0;
+  t.src=v;
+  s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)
+  }(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', '1652949649292828');
+
+  // Page View Event
+  fbq('track', 'PageView');
+  </script>
+
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1652949649292828&ev=PageView&noscript=1"
+    alt="" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
 
   <style>
     *, *::before, *::after {
@@ -24,17 +55,18 @@
       justify-content: center;
       background: #f0f4f8;
       background-image:
-        radial-gradient(ellipse at top right, rgba(42, 171, 238, 0.12) 0%, transparent 60%),
-        radial-gradient(ellipse at bottom left, rgba(42, 171, 238, 0.07) 0%, transparent 60%);
+        radial-gradient(ellipse at top right, rgba(42,171,238,.12), transparent 60%),
+        radial-gradient(ellipse at bottom left, rgba(42,171,238,.07), transparent 60%);
       padding: 20px;
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255,255,255,.92);
       backdrop-filter: blur(16px);
       border-radius: 24px;
-      box-shadow: 0 20px 60px rgba(42, 171, 238, 0.12), 0 4px 20px rgba(0,0,0,0.08);
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 20px 60px rgba(42,171,238,.12),
+                  0 4px 20px rgba(0,0,0,.08);
+      border: 1px solid rgba(255,255,255,.6);
       padding: 40px 36px;
       max-width: 420px;
       width: 100%;
@@ -55,14 +87,13 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: rgba(42, 171, 238, 0.25);
-      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      background: rgba(42,171,238,.25);
+      animation: ping 2s cubic-bezier(0,0,.2,1) infinite;
     }
 
     @keyframes ping {
-      0% { transform: scale(1); opacity: 0.75; }
-      75% { transform: scale(1.6); opacity: 0; }
-      100% { transform: scale(1.6); opacity: 0; }
+      0% { transform: scale(1); opacity: .75; }
+      75%,100% { transform: scale(1.6); opacity: 0; }
     }
 
     .logo-circle {
@@ -71,8 +102,8 @@
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid rgba(42, 171, 238, 0.25);
-      box-shadow: 0 4px 16px rgba(42, 171, 238, 0.2);
+      border: 2px solid rgba(42,171,238,.25);
+      box-shadow: 0 4px 16px rgba(42,171,238,.2);
     }
 
     .logo-circle img {
@@ -86,7 +117,7 @@
       font-size: 26px;
       font-weight: 800;
       color: #1a202c;
-      letter-spacing: -0.5px;
+      letter-spacing: -.5px;
       margin-bottom: 12px;
     }
 
@@ -112,78 +143,40 @@
       justify-content: center;
       width: 100%;
       background: #2aabee;
-      color: #ffffff;
+      color: #fff;
       font-family: 'Inter', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: .6px;
       padding: 18px 24px;
       border-radius: 16px;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4);
-      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 20px rgba(42,171,238,.4);
+      transition: .2s ease;
       animation: pulse-glow 2s ease-in-out infinite;
       position: relative;
       overflow: hidden;
     }
 
-    .btn::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
-      transform: translateX(-100%);
-      transition: transform 0.8s ease;
-    }
-
-    .btn:hover::after {
-      transform: translateX(100%);
-    }
-
     .btn:hover {
       background: #1a9fde;
-      transform: translateY(-1px);
-      box-shadow: 0 10px 28px rgba(42, 171, 238, 0.45);
+      transform: translateY(-2px);
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: scale(.98);
     }
 
     @keyframes pulse-glow {
-      0% { box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4); }
-      50% { box-shadow: 0 6px 28px rgba(42, 171, 238, 0.65), 0 0 0 6px rgba(42, 171, 238, 0.08); }
-      100% { box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4); }
-    }
-
-    .countdown {
-      margin-top: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: #64748b;
-      background: rgba(100, 116, 139, 0.08);
-      border: 1px solid rgba(100, 116, 139, 0.15);
-      padding: 8px 18px;
-      border-radius: 999px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2aabee;
-      animation: blink 1s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+      0%,100% {
+        box-shadow: 0 6px 20px rgba(42,171,238,.4);
+      }
+      50% {
+        box-shadow: 0 6px 28px rgba(42,171,238,.65),
+                    0 0 0 6px rgba(42,171,238,.08);
+      }
     }
 
     .info-section {
@@ -191,10 +184,10 @@
       max-width: 420px;
       margin-top: 18px;
       padding: 22px 24px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(255,255,255,0.7);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.7);
       border-radius: 18px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+      box-shadow: 0 8px 24px rgba(0,0,0,.04);
       text-align: left;
     }
 
@@ -205,7 +198,8 @@
       margin-bottom: 10px;
     }
 
-    .info-section p {
+    .info-section p,
+    .info-section ul {
       color: #64748b;
       font-size: 12px;
       line-height: 1.8;
@@ -213,17 +207,14 @@
 
     .info-section ul {
       padding-left: 18px;
-      color: #64748b;
-      font-size: 12px;
-      line-height: 1.9;
     }
 
     footer {
       margin-top: 24px;
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      color: rgba(100, 116, 139, 0.6);
+      letter-spacing: .08em;
+      color: rgba(100,116,139,.6);
       text-transform: uppercase;
       text-align: center;
     }
@@ -242,29 +233,15 @@
         padding: 20px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
-
 </head>
-
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1652949649292828');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1652949649292828&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
 
 <body>
 
@@ -272,6 +249,7 @@ src="https://www.facebook.com/tr?id=1652949649292828&ev=PageView&noscript=1"
 
     <div class="logo-wrapper">
       <div class="logo-ping"></div>
+
       <div class="logo-circle">
         <img src="logo.jpeg" alt="Trade Pihu Logo" />
       </div>
@@ -284,27 +262,46 @@ src="https://www.facebook.com/tr?id=1652949649292828&ev=PageView&noscript=1"
     </p>
 
     <p class="description">
-      Explore educational resources, financial market concepts, investment fundamentals and risk management knowledge. Learn and improve your understanding of financial markets step by step.
+      Explore educational resources, financial market concepts,
+      investment fundamentals and risk management knowledge.
+      Learn and improve your understanding of financial markets
+      step by step.
     </p>
 
-    <div class="button">
-      <a href="https://t.me/+G1_2C5oM8IphOTM9" class="btn btn--stripe">
+    <div style="width:100%">
+      <a
+        href="https://t.me/+G1_2C5oM8IphOTM9"
+        class="btn"
+        id="joinChannelBtn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         JOIN THE CHANNEL NOW
       </a>
     </div>
 
-    <p class="description" style="margin: 18px 0 0; font-size: 12px; color: #718096;">
-      Disclaimer: All content is provided for educational and informational purposes only. We do not guarantee profits or investment returns. Financial markets involve risks. Always conduct your own research before making financial decisions.
+    <p class="description"
+       style="margin:18px 0 0;font-size:12px;color:#718096">
+
+      Disclaimer: All content is provided for educational and
+      informational purposes only. We do not guarantee profits
+      or investment returns. Financial markets involve risks.
+      Always conduct your own research before making financial decisions.
+
     </p>
 
   </div>
 
-  <!-- Educational Purpose -->
   <section class="info-section">
+
     <h2>Our Educational Purpose</h2>
+
     <p>
-      We aim to help beginners understand financial markets through simple educational resources. Our learning topics may include:
+      We aim to help beginners understand financial markets
+      through simple educational resources. Our learning
+      topics may include:
     </p>
+
     <ul>
       <li>Stock market basics and terminology</li>
       <li>Understanding financial market concepts</li>
@@ -312,6 +309,7 @@ src="https://www.facebook.com/tr?id=1652949649292828&ev=PageView&noscript=1"
       <li>Risk management and responsible learning</li>
       <li>General market education and analysis</li>
     </ul>
+
   </section>
 
   <footer>
@@ -319,6 +317,20 @@ src="https://www.facebook.com/tr?id=1652949649292828&ev=PageView&noscript=1"
     <br><br>
     Educational Information & Financial Awareness
   </footer>
+
+  <!-- Subscribe Event Tracking -->
+  <script>
+    document.getElementById('joinChannelBtn').addEventListener('click', function() {
+
+      if (typeof window.fbq === 'function') {
+
+        // Meta Pixel Subscribe Event
+        fbq('track', 'Subscribe');
+
+      }
+
+    });
+  </script>
 
 </body>
 </html>
